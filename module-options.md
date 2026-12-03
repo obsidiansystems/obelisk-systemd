@@ -11,9 +11,9 @@ Default: `{}`
 Example: 
 ```
 obelisks."myapp" = {
-  obelisk = (import /path/to/myapp {}).exe;
+  obelisk = (import /path/to/myapp {}).haskell-nix.serverExe.wasm;
   configSource = "/path/to/config";
-  port = 8080;
+  port = 8000;
 };
 
 ```
@@ -33,7 +33,7 @@ Default: `"/"`
 
 ### `obelisks.<name>.configSource :: string`
 
-Description: The path to the obelisk application configuration folder. Configs will be copied from this folder every time the configuration is rebuilt. See <link xlink:heref="https://github.com/obsidiansystems/obelisk/tree/master/skeleton/config#config"> for more information.
+Description: The path to the authoritative runtime configuration folder, including backend secrets. Configs are linked from this folder every time the configuration is rebuilt. See <link xlink:href="https://github.com/obsidiansystems/obelisk/tree/v2.0.0.0/skeleton/config"> for more information.
 
 Example: `"/path/to/obelisk-app/config"`
 
@@ -57,17 +57,17 @@ Default: `""`
 
 ### `obelisks.<name>.obelisk :: package`
 
-Description: The derivation containing the obelisk application that forms the basis of this service. This is usually the 'exe' attribute of the obelisk app.
+Description: The Obelisk 2 serverExe deployment directory containing the backend executable and assets. Select a driver and frontend target, such as haskell-nix.serverExe.wasm.
 
-Example: `"(import /path/to/obeliskapp {}).exe"`
+Example: `"(import /path/to/obeliskapp {}).haskell-nix.serverExe.wasm"`
 
 ### `obelisks.<name>.port :: 16 bit unsigned integer; between 0 and 65535 (both inclusive)`
 
 Description: The port this service should listen on.
 
-Default: `8080`
+Default: `8000`
 
-Example: `8080`
+Example: `8000`
 
 ### `obelisks.<name>.userHome :: null or string`
 
@@ -100,31 +100,31 @@ Default: `{}`
 Example: 
 ```
 obelisks."myapp" = {
-  obelisk = (import /path/to/myapp {}).exe;
+  obelisk = (import /path/to/myapp {}).haskell-nix.serverExe.wasm;
   configSource = "/path/to/config";
-  port = 8080;
+  port = 8000;
 };
 
 ```
 
 ### `obelisks.<name>.configSource :: string`
 
-Description: The path to the obelisk application configuration folder. Configs will be copied from this folder every time the configuration is rebuilt. See <link xlink:heref="https://github.com/obsidiansystems/obelisk/tree/master/skeleton/config#config"> for more information.
+Description: The path to the authoritative runtime configuration folder, including backend secrets. Configs are linked from this folder every time the configuration is rebuilt. See <link xlink:href="https://github.com/obsidiansystems/obelisk/tree/v2.0.0.0/skeleton/config"> for more information.
 
 Example: `"/path/to/obelisk-app/config"`
 
 ### `obelisks.<name>.obelisk :: package`
 
-Description: The derivation containing the obelisk application that forms the basis of this service. This is usually the 'exe' attribute of the obelisk app.
+Description: The Obelisk 2 serverExe deployment directory containing the backend executable and assets. Select a driver and frontend target, such as haskell-nix.serverExe.wasm.
 
-Example: `"(import /path/to/obeliskapp {}).exe"`
+Example: `"(import /path/to/obeliskapp {}).haskell-nix.serverExe.wasm"`
 
 ### `obelisks.<name>.port :: 16 bit unsigned integer; between 0 and 65535 (both inclusive)`
 
 Description: The port this service should listen on.
 
-Default: `8080`
+Default: `8000`
 
-Example: `8080`
+Example: `8000`
 
 

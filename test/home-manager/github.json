@@ -1,0 +1,8 @@
+{
+  "owner": "nix-community",
+  "repo": "home-manager",
+  "branch": "release-21.11",
+  "private": false,
+  "rev": "d93d56ab8c1c6aa575854a79b9d2f69d491db7d0",
+  "sha256": "1fi27zabvqlyc2ggg7wr01j813gs46rswg1i897h9hqkbgqsjkny"
+}

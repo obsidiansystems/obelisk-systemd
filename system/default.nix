@@ -77,9 +77,9 @@ in
     '';
     example = lib.literalExpression ''
       obelisks."myapp" = {
-        obelisk = (import /path/to/myapp {}).exe;
+        obelisk = (import /path/to/myapp {}).haskell-nix.serverExe.wasm;
         configSource = "/path/to/config";
-        port = 8080;
+        port = 8000;
       };
     '';
   };
@@ -125,7 +125,11 @@ in
       mkdir -p log
       mkdir -p config
       ln -sf '${v.configSource}'/* config/
-      ln -sft . '${v.obelisk}'/*
+      for asset in '${v.obelisk}'/*; do
+        if [ "''${asset##*/}" != config ]; then
+          ln -sft . "$asset"
+        fi
+      done
       exec ./backend --port=${toString v.port} ${v.extraBackendArgs} < /dev/null
     '';
     serviceConfig = {

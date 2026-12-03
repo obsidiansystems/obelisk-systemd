@@ -10,9 +10,9 @@ in
     default = {};
     example = lib.literalExpression ''
       obelisks."myapp" = {
-        obelisk = (import /path/to/myapp {}).exe;
+        obelisk = (import /path/to/myapp {}).haskell-nix.serverExe.wasm;
         configSource = "/path/to/config";
-        port = 8080;
+        port = 8000;
       };
     '';
     description = "An attrset of obelisk applications to run as user systemd services.";
@@ -37,8 +37,14 @@ in
     (k: v: {
       name = "obelisk-activation-${k}";
       value = config.lib.dag.entryAfter ["writeBoundary"] ''
-        ln -sfr ${v.obelisk}/* $XDG_CONFIG_HOME/${k}/
-        ln -sfr ${v.configSource} $XDG_CONFIG_HOME/${k}/config
+        configHome=''${XDG_CONFIG_HOME:-$HOME/.config}
+        mkdir -p "$configHome/${k}"
+        for asset in ${v.obelisk}/*; do
+          if [ "''${asset##*/}" != config ]; then
+            ln -sfr "$asset" "$configHome/${k}/"
+          fi
+        done
+        ln -sfrn ${v.configSource} "$configHome/${k}/config"
       '';
     }) obs;
 }

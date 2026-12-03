@@ -1,7 +1,9 @@
 # obelisk-systemd
 [![Built with Nix](https://img.shields.io/static/v1?logo=nixos&logoColor=white&label=&message=Built%20with%20Nix&color=41439a)](https://nixos.org) [![Obelisk](https://img.shields.io/badge/Powered%20By-Obelisk-black?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgiIGhlaWdodD0iNzY4Ij48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zMDUuODggNjIyLjY3M2MtMzcuOTI0LTEyLjM4Ni03MS44NzMtMzMuNTU2LTk5LjQzNS02MS4xMThDMTYxLjAyIDUxNi4xMjkgMTMyLjk1MiA0NTMuMzQ0IDEzMi45NTIgMzg0YzAtNjkuMjU3IDI4LjA2Ny0xMzIuMTMgNzMuNDkzLTE3Ny41NTVDMjUxLjg3MSAxNjEuMDIgMzE0LjY1NiAxMzIuOTUyIDM4NCAxMzIuOTUyYzY5LjM0NCAwIDEzMi4xMyAyOC4wNjcgMTc3LjU1NSA3My40OTNDNjA2Ljk4IDI1MS44NzEgNjM1LjA0OCAzMTQuNzQzIDYzNS4wNDggMzg0YzAgNjkuMzQ0LTI4LjA2NyAxMzIuMTMtNzMuNDkzIDE3Ny41NTVDNTE2LjEyOSA2MDYuOTggNDUzLjM0NCA2MzUuMDQ4IDM4NCA2MzUuMDQ4VjE2MS4zNWwtMzkuNjEgMzIuMDU2LTM4LjUxIDQyOS4yNjYiIGZpbGw9IiMyZDMyM2IiLz48cGF0aCBkPSJNMzg0IDYwNi42NDdjNjEuNDk5IDAgMTE3LjE3OS0yNC44OTUgMTU3LjQ2NS02NS4xODJDNTgxLjc1MiA1MDEuMTggNjA2LjY0NyA0NDUuNSA2MDYuNjQ3IDM4NGMwLTYxLjQyNS0yNC44OTUtMTE3LjE3OS02NS4xODItMTU3LjQ2NUM1MDEuMTggMTg2LjI0OCA0NDUuNSAxNjEuMzUzIDM4NCAxNjEuMzUzdjQ0NS4yOTQiIGZpbGw9IiM3MDllYjUiLz48cGF0aCBkPSJNMzg0IDYzNS4wNDhjMjYuOTkgMCA1My41NjQtNC4yMzYgNzkuMjI1LTEyLjc5TDQyMy42MTMgMTkzLjQxIDM4NCAxNjEuMzUzdjQ3My42OTUiIGZpbGw9IiMyZDMyM2IiLz48L2c+PC9zdmc+)](https://github.com/obsidiansystems/obelisk)
 
-Define systemd services for obelisk applications. Module options are documented in [module-options.md](./module-options.md).
+Define systemd services for Obelisk 2 applications. Module options are documented in [module-options.md](./module-options.md).
+
+Set `obelisk` to a built `serverExe` deployment bundle, selecting both a Nix driver and frontend target (for example, `app.haskell-nix.serverExe.wasm` or `app.nixpkgs.serverExe.js`). Obelisk 1 `.exe` outputs are not supported.
 
 
 * [User-level systemd service via home-manager](#user-level-systemd-service-via-home-manager)
@@ -48,7 +50,7 @@ config
     └── route
 ```
 
-Configuration is very app-specific, so consult your application's documentation to see what sort of configuration you need to provide. There's usually a development config available in the application repo, which might be useful as a starting point.
+Configuration is app-specific, so consult your application's documentation. `configSource` is the authoritative runtime configuration and may include backend secrets; keep it outside the Nix store. Obelisk 2 also bundles public `common/` and `frontend/` config into `serverExe`, and no longer requires `config/common/route`.
 
 We'll use the following commands to create the config:
 
@@ -56,7 +58,7 @@ We'll use the following commands to create the config:
 mkdir -p config/backend
 mkdir -p config/common
 dd if=/dev/urandom bs=96 count=1 of=config/backend/clientSessionKey
-echo "http://localhost:8080" > config/common/route
+echo "http://localhost:8000" > config/common/route
 ```
 
 #### home-manager configuration
@@ -72,9 +74,9 @@ Now in `home.nix` you can import the user systemd module and specify your app co
   ];
 
   obelisks."lithograph" = {
-    obelisk = (import ./lithograph {}).exe;
+    obelisk = (import ./lithograph {}).haskell-nix.serverExe.wasm;
     configSource = "/path/to/config";
-    port = 8080;
+    port = 8000;
   };
 }
 ```
@@ -128,9 +130,9 @@ Now in your `configuration.nix`, you can import the system systemd module and sp
   ];
 
   obelisks."lithograph" = {
-    obelisk = (import ./lithograph {}).exe;
+    obelisk = (import ./lithograph {}).haskell-nix.serverExe.wasm;
     configSource = "/path/to/config";
-    port = 8080;
+    port = 8000;
     enableNginxReverseProxy = true;
     enableHttps = true;
     virtualHostName = "lithograph.example.com";
