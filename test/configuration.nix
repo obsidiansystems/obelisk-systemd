@@ -23,7 +23,7 @@ in
     imports = [
       (import ../. { inherit config lib; }).user
     ];
-    home.stateVersion = "21.11";
+    home.stateVersion = "26.05";
     obelisks."skeleton-user" = {
       obelisk = skeleton.haskell-nix.serverExe.wasm;
       configSource = "${./config}";
@@ -31,5 +31,4 @@ in
     };
   };
 
-  users.extraUsers.root.initialPassword = "asdf";
 }

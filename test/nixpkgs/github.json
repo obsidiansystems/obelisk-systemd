@@ -1,8 +1,8 @@
 {
   "owner": "NixOS",
   "repo": "nixpkgs",
-  "branch": "release-21.11",
+  "branch": "release-26.05",
   "private": false,
-  "rev": "e359d31cb93028a28ca1e595c2a5672ba6920808",
-  "sha256": "0kw1cw8zis9ikzw15nqypq0l1dz4yg4rzbphzzjhhx006mrpyalm"
+  "rev": "fc11a332bbf07e63dae2b3c12b70c03dd2bf3cec",
+  "sha256": "1953770ir2bqhv1vx4avdzjx71mak68bm2bjph0n0hwxzm4wacfl"
 }

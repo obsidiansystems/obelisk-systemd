@@ -1,11 +1,12 @@
 # Release history of obelisk-systemd
 
-## Unreleased
+## v0.3.0.0
 
 * Require Obelisk 2 `serverExe` deployment bundles and test against Obelisk v2.0.0.0
-* Keep bundled public config separate from the authoritative runtime `configSource`
+* Keep bundled public config separate from authoritative runtime `configSource`
 * Fix home-manager activation when `XDG_CONFIG_HOME` is unset and create application config directories
-* Add VM integration coverage for both NixOS and home-manager services
+* Use systemd's `%E` configuration-directory specifier for user services
+* Add VM integration coverage for both NixOS and home-manager services on release 26.05
 * Change the default backend port to 8000 to match Obelisk 2
 
 ## v0.2.1.0
