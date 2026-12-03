@@ -70,7 +70,7 @@ Now in `home.nix` you can import the user systemd module and specify your app co
 
 {
   imports = [
-    (import ./obelisk-systemd { inherit config lib; }).user
+    (import ./obelisk-systemd { inherit config lib pkgs; }).user
   ];
 
   obelisks."lithograph" = {
@@ -126,7 +126,7 @@ Now in your `configuration.nix`, you can import the system systemd module and sp
 
 {
   imports = [
-    (import /obelisk-systemd { inherit config lib; }).system
+    (import /obelisk-systemd { inherit config lib pkgs; }).system
   ];
 
   obelisks."lithograph" = {
